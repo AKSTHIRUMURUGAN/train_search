@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/train_search
+    depends_on:
+      - mongo
+    networks:
+      - train-network
+
+  mongo:
+    image: mongo:7.0
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - train-network
+
+volumes:
+  mongo_data:
+
+networks:
+  train-network:
+    driver: bridge
